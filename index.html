@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Химические цепочки</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Химические цепочки</h1>
+        </header>
+
+        <!-- Главное меню -->
+        <div id="main-menu" class="menu-section">
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="showSection('classes')">
+                    <span class="icon">📚</span>
+                    <span>По классам</span>
+                </button>
+                <button class="menu-btn" onclick="startRandomMode()">
+                    <span class="icon">🎲</span>
+                    <span>Случайные</span>
+                </button>
+                <button class="menu-btn" onclick="showSection('cards'); startCardsMode();">
+                    <span class="icon">🃏</span>
+                    <span>Карточки</span>
+                </button>
+                <button class="menu-btn" onclick="showSection('test'); startTestMode();">
+                    <span class="icon">📝</span>
+                    <span>Тест</span>
+                </button>
+                <button class="menu-btn" onclick="showSection('chains');">
+                    <span class="icon">🔗</span>
+                    <span>Цепочки</span>
+                </button>
+                <button class="menu-btn" onclick="showSection('theory'); showTheory();">
+                    <span class="icon">📖</span>
+                    <span>Теория</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выбор класса -->
+        <div id="classes-section" class="section hidden">
+            <h2>Выберите класс веществ</h2>
+            <div class="class-buttons">
+                <button class="class-btn" onclick="startMode('acids', 'classes')">Кислоты</button>
+                <button class="class-btn" onclick="startMode('hydroxides', 'classes')">Гидроксиды</button>
+                <button class="class-btn" onclick="startMode('salts', 'classes')">Соли</button>
+                <button class="class-btn" onclick="startMode('oxides', 'classes')">Оксиды</button>
+            </div>
+            <button class="back-btn" onclick="showSection('main-menu')">← Назад</button>
+        </div>
+
+        <!-- Режим карточек -->
+        <div id="cards-section" class="section hidden">
+            <div class="card-container">
+                <div class="card" id="flashcard">
+                    <div class="card-front">
+                        <h3 id="card-question"></h3>
+                    </div>
+                    <div class="card-back hidden">
+                        <h3>Ответ:</h3>
+                        <div id="card-answer"></div>
+                    </div>
+                </div>
+                <div class="card-controls">
+                    <button class="btn" onclick="flipCard()">Показать ответ</button>
+                    <button class="btn" onclick="nextCard()">Следующая</button>
+                    <button class="btn" onclick="showSection('main-menu')">Меню</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Режим теста -->
+        <div id="test-section" class="section hidden">
+            <div class="test-container">
+                <div class="test-header">
+                    <h2>Тест</h2>
+                    <div class="score">Верно: <span id="test-score">0</span>/<span id="test-total">0</span></div>
+                </div>
+                <div class="test-question">
+                    <h3 id="test-question-text"></h3>
+                </div>
+                <div class="test-options" id="test-options"></div>
+                <div class="test-feedback hidden" id="test-feedback"></div>
+                <div class="test-controls">
+                    <button class="btn" onclick="nextTestQuestion()">Следующий вопрос</button>
+                    <button class="btn" onclick="showSection('main-menu')">Меню</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Режим цепочек -->
+        <div id="chains-section" class="section hidden">
+            <div class="chains-container">
+                <div class="difficulty-selector">
+                    <h2>Выберите уровень сложности</h2>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" onclick="startChainMode('easy')">Легкий</button>
+                        <button class="difficulty-btn" onclick="startChainMode('medium')">Средний</button>
+                        <button class="difficulty-btn" onclick="startChainMode('hard')">Сложный</button>
+                    </div>
+                </div>
+                <div class="chain-mode hidden" id="chain-mode">
+                    <div class="chain-header">
+                        <h2>Составьте цепочку</h2>
+                        <button class="btn-small" onclick="showDifficultySelector()">Изменить уровень</button>
+                    </div>
+                    <div class="chain-question">
+                        <h3 id="chain-question-text"></h3>
+                    </div>
+                    <div class="chain-input-container">
+                        <textarea id="chain-input" placeholder="Введите цепочку реакций..."></textarea>
+                    </div>
+                    <div class="chain-controls">
+                        <button class="btn" onclick="checkChain()">Проверить</button>
+                        <button class="btn" onclick="showAnswer()">Показать ответ</button>
+                        <button class="btn" onclick="nextChain()">Следующая</button>
+                        <button class="btn" onclick="showSection('main-menu')">Меню</button>
+                    </div>
+                    <div class="chain-feedback hidden" id="chain-feedback"></div>
+                    <div class="chain-answer hidden" id="chain-answer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Теория -->
+        <div id="theory-section" class="section hidden">
+            <div class="theory-container">
+                <h2>Теория</h2>
+                <div class="theory-content" id="theory-content"></div>
+                <button class="back-btn" onclick="showSection('main-menu')">← Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

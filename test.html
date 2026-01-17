@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест приложения - Химические цепочки</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #667eea;
+        }
+        h2 {
+            color: #764ba2;
+            margin-top: 0;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .status.ok {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Тестирование приложения "Химические цепочки"</h1>
+    
+    <div class="test-section">
+        <h2>Проверка файлов</h2>
+        <div id="files-check"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Быстрый запуск</h2>
+        <p>Выберите способ запуска:</p>
+        <button onclick="window.open('index.html', '_blank')">Открыть приложение</button>
+        <button onclick="checkFiles()">Проверить файлы</button>
+        <button onclick="runTests()">Запустить тесты</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Результаты проверки</h2>
+        <div id="results"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Инструкции</h2>
+        <h3>Способ 1: Простое открытие</h3>
+        <p>Просто откройте <code>index.html</code> в браузере двойным кликом.</p>
+        
+        <h3>Способ 2: Локальный сервер (рекомендуется)</h3>
+        <p><strong>Python:</strong></p>
+        <code>python -m http.server 8000</code>
+        <p>Затем откройте: <code>http://localhost:8000</code></p>
+        
+        <p><strong>Node.js:</strong></p>
+        <code>npx http-server -p 8000</code>
+        
+        <h3>Что проверить:</h3>
+        <ul>
+            <li>✅ Все кнопки меню работают</li>
+            <li>✅ Режим карточек показывает вопросы и ответы</li>
+            <li>✅ Режим теста позволяет выбирать ответы</li>
+            <li>✅ Режим цепочек позволяет вводить реакции</li>
+            <li>✅ Проверка цепочек работает</li>
+            <li>✅ Теория отображается</li>
+        </ul>
+    </div>
+
+    <script>
+        function checkFiles() {
+            const files = ['index.html', 'styles.css', 'app.js', 'data.js'];
+            const results = document.getElementById('files-check');
+            results.innerHTML = '<p>Проверка файлов...</p>';
+            
+            let allOk = true;
+            const checks = files.map(file => {
+                return fetch(file)
+                    .then(response => {
+                        if (response.ok) {
+                            return `<div class="status ok">✅ ${file} - найден</div>`;
+                        } else {
+                            allOk = false;
+                            return `<div class="status error">❌ ${file} - не найден (${response.status})</div>`;
+                        }
+                    })
+                    .catch(error => {
+                        allOk = false;
+                        return `<div class="status error">❌ ${file} - ошибка загрузки</div>`;
+                    });
+            });
+            
+            Promise.all(checks).then(results => {
+                document.getElementById('files-check').innerHTML = results.join('');
+                if (allOk) {
+                    document.getElementById('files-check').innerHTML += 
+                        '<div class="status ok"><strong>✅ Все файлы на месте!</strong></div>';
+                }
+            });
+        }
+        
+        function runTests() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p>Запуск тестов...</p>';
+            
+            // Проверка загрузки данных
+            fetch('data.js')
+                .then(response => response.text())
+                .then(text => {
+                    let testResults = '<h3>Результаты тестов:</h3>';
+                    
+                    // Проверка наличия данных
+                    const hasTheory = text.includes('theoryData');
+                    const hasQuestions = text.includes('testQuestions');
+                    const hasChains = text.includes('reactionChains');
+                    const hasFlashcards = text.includes('flashcards');
+                    
+                    testResults += hasTheory 
+                        ? '<div class="status ok">✅ Данные теории найдены</div>'
+                        : '<div class="status error">❌ Данные теории не найдены</div>';
+                    
+                    testResults += hasQuestions 
+                        ? '<div class="status ok">✅ Вопросы для тестов найдены</div>'
+                        : '<div class="status error">❌ Вопросы для тестов не найдены</div>';
+                    
+                    testResults += hasChains 
+                        ? '<div class="status ok">✅ Цепочки реакций найдены</div>'
+                        : '<div class="status error">❌ Цепочки реакций не найдены</div>';
+                    
+                    testResults += hasFlashcards 
+                        ? '<div class="status ok">✅ Карточки найдены</div>'
+                        : '<div class="status error">❌ Карточки не найдены</div>';
+                    
+                    results.innerHTML = testResults;
+                })
+                .catch(error => {
+                    results.innerHTML = `<div class="status error">Ошибка: ${error.message}</div>`;
+                });
+        }
+        
+        // Автоматическая проверка при загрузке
+        window.addEventListener('load', function() {
+            setTimeout(checkFiles, 500);
+        });
+    </script>
+</body>
+</html>
+
